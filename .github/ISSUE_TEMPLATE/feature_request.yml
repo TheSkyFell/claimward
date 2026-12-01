@@ -1,5 +1,5 @@
 name: Suggestion
-description: An idea or change for Thaumaturge OPAC Compat
+description: "An idea or change for Thaumaturge OPAC Compat"
 labels: [enhancement]
 body:
   - type: textarea
