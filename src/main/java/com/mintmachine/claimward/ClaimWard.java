@@ -38,11 +38,12 @@ public final class ClaimWard {
         }
         int found = Hooks.count();
         if (found >= Hooks.EXPECTED_HOOKS) {
-            LOG.info("[claimward] {} of {} Thaumaturge hooks in place: claimed chunks are safe from taint ({}) and hungry nodes ({})",
+            LOG.info("[claimward] {} of {} Thaumaturge hooks in place: claimed chunks are safe from taint ({}) and "
+                    + "hungry nodes ({})",
                     found, Hooks.EXPECTED_HOOKS, onOff(WardConfig.taint()), onOff(WardConfig.hungryNodes()));
         } else {
-            LOG.warn("[claimward] Only {} of {} Thaumaturge hooks are in place (missing: {}). Thaumaturge has probably changed; "
-                    + "claimed land is only partly protected until Claim Ward is updated",
+            LOG.warn("[claimward] Only {} of {} Thaumaturge hooks are in place (missing: {}). Thaumaturge has probably "
+                    + "changed; claimed land is only partly protected until Claim Ward is updated",
                     found, Hooks.EXPECTED_HOOKS, Hooks.missing());
         }
     }

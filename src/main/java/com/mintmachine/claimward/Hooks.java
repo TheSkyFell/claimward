@@ -32,9 +32,13 @@ public final class Hooks {
     public static int countIn(ClassNode target) {
         int calls = 0;
         for (MethodNode m : target.methods) {
-            if (m.name.contains("claimward$")) continue;
+            if (m.name.contains("claimward$")) {
+                continue;
+            }
             for (AbstractInsnNode insn : m.instructions) {
-                if (insn instanceof MethodInsnNode call && call.name.contains("claimward$")) calls++;
+                if (insn instanceof MethodInsnNode call && call.name.contains("claimward$")) {
+                    calls++;
+                }
             }
         }
         return calls;
@@ -54,7 +58,10 @@ public final class Hooks {
         StringBuilder b = new StringBuilder();
         EXPECTED.forEach((name, want) -> {
             int got = FOUND.getOrDefault(name, 0);
-            if (got < want) b.append(b.isEmpty() ? "" : ", ").append(name).append(" (").append(got).append('/').append(want).append(')');
+            if (got < want) {
+                b.append(b.isEmpty() ? "" : ", ").append(name).append(" (").append(got).append('/').append(want)
+                        .append(')');
+            }
         });
         return b.toString();
     }

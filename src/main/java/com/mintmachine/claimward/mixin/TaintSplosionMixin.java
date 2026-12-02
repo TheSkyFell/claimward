@@ -14,7 +14,9 @@ abstract class TaintSplosionMixin {
     @Redirect(method = "burst", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/server/level/ServerLevel;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"))
     private static boolean claimward$skipClaims(ServerLevel level, BlockPos pos, BlockState state, int flags) {
-        if (Claims.shieldsFromTaint(level, pos)) return false;
+        if (Claims.shieldsFromTaint(level, pos)) {
+            return false;
+        }
         return level.setBlock(pos, state, flags);
     }
 }

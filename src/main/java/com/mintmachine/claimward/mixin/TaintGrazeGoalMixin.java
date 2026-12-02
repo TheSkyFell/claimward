@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class TaintGrazeGoalMixin {
     @Inject(method = "infect", at = @At("HEAD"), cancellable = true)
     private void claimward$noGrazingInClaims(ServerLevel level, BlockPos pos, CallbackInfo ci) {
-        if (Claims.shieldsFromTaint(level, pos)) ci.cancel();
+        if (Claims.shieldsFromTaint(level, pos)) {
+            ci.cancel();
+        }
     }
 }

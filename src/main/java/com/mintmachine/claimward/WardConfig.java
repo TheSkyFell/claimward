@@ -10,7 +10,8 @@ public final class WardConfig {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        TAINT = b.comment("Taint can't grow into claimed chunks, convert their blocks, plant seeds there or turn their biome.")
+        TAINT = b.comment(
+                "Taint can't grow into claimed chunks, convert their blocks, plant seeds there or turn their biome.")
                 .define("protectFromTaint", true);
         HUNGRY_NODES = b.comment("Hungry nodes can't eat blocks in claimed chunks (they can still pull and hurt).")
                 .define("protectFromHungryNodes", true);

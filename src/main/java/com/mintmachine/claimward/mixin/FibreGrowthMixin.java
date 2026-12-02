@@ -16,7 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "com.leclowndu93150.thaumaturge.content.taint.spread.FibreGrowth", remap = false)
 abstract class FibreGrowthMixin {
     @Inject(method = "isReachable", at = @At("HEAD"), cancellable = true)
-    private static void claimward$notInClaims(ServerLevel level, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
-        if (Claims.shieldsFromTaint(level, pos)) cir.setReturnValue(false);
+    private static void claimward$notInClaims(ServerLevel level, BlockPos pos, BlockState state,
+            CallbackInfoReturnable<Boolean> cir) {
+        if (Claims.shieldsFromTaint(level, pos)) {
+            cir.setReturnValue(false);
+        }
     }
 }

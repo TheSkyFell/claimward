@@ -14,8 +14,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode", remap = false)
 abstract class BlockEntityNodeMixin {
     @Inject(method = "hungryTarget", at = @At("RETURN"), cancellable = true)
-    private void claimward$spareClaims(Level level, BlockPos node, RandomSource random, CallbackInfoReturnable<BlockPos> cir) {
+    private void claimward$spareClaims(Level level, BlockPos node, RandomSource random,
+            CallbackInfoReturnable<BlockPos> cir) {
         BlockPos target = cir.getReturnValue();
-        if (target != null && level instanceof ServerLevel server && Claims.shieldsFromHunger(server, target)) cir.setReturnValue(null);
+        if (target != null && level instanceof ServerLevel server && Claims.shieldsFromHunger(server, target)) {
+            cir.setReturnValue(null);
+        }
     }
 }

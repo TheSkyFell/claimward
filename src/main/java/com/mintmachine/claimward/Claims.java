@@ -33,7 +33,9 @@ public final class Claims {
     }
 
     static boolean claimed(ServerLevel level, BlockPos pos) {
-        if (pos == null) return false;
+        if (pos == null) {
+            return false;
+        }
         try {
             return lookup().claimed(level, pos.getX() >> 4, pos.getZ() >> 4);
         } catch (Throwable t) {
