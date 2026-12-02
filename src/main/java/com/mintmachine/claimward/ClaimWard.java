@@ -1,6 +1,7 @@
 package com.mintmachine.claimward;
 
 import com.mojang.logging.LogUtils;
+import java.util.List;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
@@ -36,15 +37,18 @@ public final class ClaimWard {
             LOG.warn("[claimward] Open Parties and Claims isn't installed, so no land counts as claimed");
             return;
         }
+        // The hooks land as Thaumaturge's classes load, so load them all before counting
+        List<String> notFound = Hooks.loadTargets(ClaimWard.class.getClassLoader());
         int found = Hooks.count();
         if (found >= Hooks.EXPECTED_HOOKS) {
             LOG.info("[claimward] {} of {} Thaumaturge hooks in place: claimed chunks are safe from taint ({}) and "
                     + "hungry nodes ({})",
                     found, Hooks.EXPECTED_HOOKS, onOff(WardConfig.taint()), onOff(WardConfig.hungryNodes()));
         } else {
-            LOG.warn("[claimward] Only {} of {} Thaumaturge hooks are in place (missing: {}). Thaumaturge has probably "
-                    + "changed; claimed land is only partly protected until Claim Ward is updated",
-                    found, Hooks.EXPECTED_HOOKS, Hooks.missing());
+            String classes = notFound.isEmpty() ? "" : "; classes not found: " + String.join(", ", notFound);
+            LOG.warn("[claimward] Only {} of {} Thaumaturge hooks are in place (missing: {}{}). Thaumaturge has "
+                    + "probably changed; claimed land is only partly protected until Claim Ward is updated",
+                    found, Hooks.EXPECTED_HOOKS, Hooks.missing(), classes);
         }
     }
 

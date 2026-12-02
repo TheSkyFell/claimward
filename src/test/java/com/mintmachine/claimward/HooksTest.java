@@ -1,13 +1,20 @@
 package com.mintmachine.claimward;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.AnnotationNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The hook counter: a hook that landed is a call from the target's own code into a claimward$ handler. */
@@ -42,5 +49,40 @@ class HooksTest {
         assertTrue(missing.contains("TaintSproutingMixin (0/1)"), missing);
         assertTrue(!missing.contains("FibreGrowthMixin") && !missing.contains("TaintBiomeManagerMixin"), missing);
         assertEquals(7, Hooks.EXPECTED_HOOKS);
+    }
+
+    @Test
+    void expectedTargetsMatchTheMixins() throws IOException {
+        for (Map.Entry<String, Hooks.Expected> e : Hooks.EXPECTED.entrySet()) {
+            String path = "com/mintmachine/claimward/mixin/" + e.getKey() + ".class";
+            try (InputStream in = HooksTest.class.getClassLoader().getResourceAsStream(path)) {
+                assertNotNull(in, path);
+                ClassNode node = new ClassNode();
+                new ClassReader(in).accept(node, ClassReader.SKIP_CODE);
+                assertEquals(List.of(e.getValue().target()), mixinTargets(node), e.getKey());
+            }
+        }
+    }
+
+    @Test
+    void namesTheTargetsThatCantBeLoaded() {
+        // Thaumaturge isn't on the test class path, so none of its classes load
+        List<String> notFound = Hooks.loadTargets(HooksTest.class.getClassLoader());
+        assertEquals(Hooks.EXPECTED.size(), notFound.size());
+        assertTrue(notFound.contains("TaintSprouting"), notFound.toString());
+    }
+
+    /** The {@code targets} of a class's {@code @Mixin} annotation (class-retention, so read from the bytes). */
+    private static List<?> mixinTargets(ClassNode node) {
+        for (AnnotationNode a : node.invisibleAnnotations) {
+            if (a.desc.equals("Lorg/spongepowered/asm/mixin/Mixin;")) {
+                for (int i = 0; i < a.values.size(); i += 2) {
+                    if (a.values.get(i).equals("targets")) {
+                        return (List<?>) a.values.get(i + 1);
+                    }
+                }
+            }
+        }
+        return List.of();
     }
 }
