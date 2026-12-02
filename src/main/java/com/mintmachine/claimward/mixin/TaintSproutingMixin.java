@@ -16,7 +16,7 @@ abstract class TaintSproutingMixin {
     @Inject(method = "plant(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;FLjava/util/function/BooleanSupplier;)Z",
             at = @At("HEAD"), cancellable = true)
     private static void claimward$noSeedsInClaims(ServerLevel level, BlockPos pos, float flux, BooleanSupplier check,
-                                                  CallbackInfoReturnable<Boolean> cir) {
+            CallbackInfoReturnable<Boolean> cir) {
         if (Claims.shieldsFromTaint(level, pos)) {
             cir.setReturnValue(false);
         }
