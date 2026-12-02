@@ -7,7 +7,9 @@ import xaero.pac.common.server.api.OpenPACServerAPI;
 final class OpacLookup implements Claims.Lookup {
     @Override
     public boolean claimed(ServerLevel level, int chunkX, int chunkZ) {
-        if (level == null) return false;
+        if (level == null) {
+            return false;
+        }
         return OpenPACServerAPI.get(level.getServer()).getServerClaimsManager()
                 .get(level.dimension().location(), chunkX, chunkZ) != null;
     }

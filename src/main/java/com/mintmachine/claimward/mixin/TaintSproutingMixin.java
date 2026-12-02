@@ -17,6 +17,8 @@ abstract class TaintSproutingMixin {
             at = @At("HEAD"), cancellable = true)
     private static void claimward$noSeedsInClaims(ServerLevel level, BlockPos pos, float flux, BooleanSupplier check,
                                                   CallbackInfoReturnable<Boolean> cir) {
-        if (Claims.shieldsFromTaint(level, pos)) cir.setReturnValue(false);
+        if (Claims.shieldsFromTaint(level, pos)) {
+            cir.setReturnValue(false);
+        }
     }
 }

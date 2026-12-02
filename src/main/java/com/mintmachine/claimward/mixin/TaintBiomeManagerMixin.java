@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class TaintBiomeManagerMixin {
     @Inject(method = {"taintColumn", "trySpreadColumn"}, at = @At("HEAD"), cancellable = true)
     private static void claimward$keepBiome(ServerLevel level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-        if (Claims.shieldsFromTaint(level, pos)) cir.setReturnValue(false);
+        if (Claims.shieldsFromTaint(level, pos)) {
+            cir.setReturnValue(false);
+        }
     }
 }
